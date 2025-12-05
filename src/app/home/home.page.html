@@ -1,0 +1,89 @@
+<!-- Trabajo de Grupo H -->
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-icon slot="start" name="phone-portrait" class="ion-margin-start"></ion-icon>
+    <ion-title>HapticsApp</ion-title>
+    <ion-badge slot="end" color="medium" class="ion-margin-end">v2.0 (Ionic)</ion-badge>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <div class="container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Prueba de Vibración</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content class="flex-column">
+        <p class="ion-margin-bottom">
+          El grupo H te invita a tocar los botones para invocar el motor Taptic nativo.
+        </p>
+               
+        <!-- Botón de ÉXITO (expand="block" llena el ancho) -->
+        <ion-button 
+          expand="block" 
+          color="success" 
+          class="ion-margin-bottom haptic-btn"
+          (click)="triggerHaptic(NotificationType.Success)">
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+          <ion-label>
+            <h3>Éxito</h3>
+            <small>NotificationType.Success</small>
+          </ion-label>
+        </ion-button>
+
+        <!-- Botón de ADVERTENCIA -->
+        <ion-button 
+          expand="block" 
+          color="warning" 
+          class="ion-margin-bottom haptic-btn"
+          (click)="triggerHaptic(NotificationType.Warning)">
+          <ion-icon slot="start" name="warning"></ion-icon>
+          <ion-label>
+            <h3 class="text-white">Advertencia</h3>
+            <small class="text-white">NotificationType.Warning</small>
+          </ion-label>
+        </ion-button>
+
+        <!-- Botón de ERROR -->
+        <ion-button 
+          expand="block" 
+          color="danger" 
+          class="ion-margin-bottom haptic-btn"
+          (click)="triggerHaptic(NotificationType.Error)">
+          <ion-icon slot="start" name="alert-circle"></ion-icon>
+          <ion-label>
+            <h3>Error</h3>
+            <small>NotificationType.Error</small>
+          </ion-label>
+        </ion-button>
+
+        <!-- Feedback Visual Customizado -->
+        <div 
+          class="log-box"
+          [class.visible]="lastAction()"
+          [ngClass]="{
+            'success': lastAction()?.includes('SUCCESS'),
+            'warning': lastAction()?.includes('WARNING'),
+            'error': lastAction()?.includes('ERROR')
+          }">
+          {{ lastAction() || "Esperando input..." }}
+        </div>
+
+        <!-- Aviso Web Fallback -->
+        @if (!isSupported()) {
+          <ion-item lines="none" class="info-box ion-margin-top">
+            <ion-icon slot="start" name="information-circle" color="primary"></ion-icon>
+            <ion-label color="medium" class="ion-text-wrap">
+              <small>Simulación web activa. La API nativa requiere un dispositivo real.</small>
+            </ion-label>
+          </ion-item>
+        }
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>
+

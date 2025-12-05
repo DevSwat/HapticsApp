@@ -1,0 +1,61 @@
+/* Centrado vertical en pantallas grandes */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 80vh; /* Altura visual aproximada */
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Ajustes para el contenido dentro de los botones */
+.haptic-btn {
+  --border-radius: 12px;
+  height: 70px; /* Botones más altos para mejor tacto */
+  font-weight: bold;
+
+  ion-label {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    
+    h3 { margin: 0; font-size: 1.1em; }
+    small { font-weight: normal; opacity: 0.9; font-size: 0.75em; text-transform: none; }
+    
+    /* Corrección de color para el botón warning */
+    .text-white { color: white; } 
+  }
+
+  ion-icon {
+    font-size: 28px;
+  }
+}
+
+/* Caja de Log Visual */
+.log-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(10px);
+  background: #f0f0f0;
+  color: #666;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &.success { background: var(--ion-color-success-tint); color: var(--ion-color-success-shade); }
+  &.warning { background: var(--ion-color-warning-tint); color: var(--ion-color-warning-shade); }
+  &.error   { background: var(--ion-color-danger-tint); color: var(--ion-color-danger-shade); }
+}
+
+.info-box {
+  --background: transparent;
+  border: 1px dashed var(--ion-color-medium);
+  border-radius: 8px;
+}

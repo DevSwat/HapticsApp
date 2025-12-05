@@ -1,0 +1,7 @@
+{
+  "name": "hapticsApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
